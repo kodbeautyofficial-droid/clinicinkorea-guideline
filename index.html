@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ClinicinKorea content guideline</title>
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#14202b;font:17px/1.55 Inter,"Segoe UI","Noto Sans","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+header{background:#e3f2fc}header>div,main{max-width:760px;margin:auto;padding:24px 18px}header p{margin:4px 0;color:#43525f}header strong{color:#0b6db0}
+h1{font-size:34px;line-height:1.12;margin:10px 0 8px;text-wrap:balance}h2{font-size:21px;margin:34px 0 8px}p{margin:6px 0}li{margin:7px 0}ul,ol{margin:0;padding-left:24px}
+.code{margin-top:20px;background:#fff;border-radius:16px;padding:18px 20px}.code span{display:block}.code b{display:block;font-size:clamp(28px,9vw,56px);line-height:1.15;color:#0b6db0;overflow-wrap:anywhere;user-select:all}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 16px;padding:9px 0;border-top:1px solid #e4e7ea}dt{color:#5a6874}dd{margin:0;overflow-wrap:anywhere}
+label{display:block;margin:14px 0 6px;font-weight:600}input[type=text]{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1px solid #a9b4bd;border-radius:10px}.ok{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.ok input{width:24px;height:24px;flex:none}
+canvas{display:block;width:100%;height:190px;border:2px dashed #7d8b97;border-radius:12px;touch-action:none;background:#fff}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid #a9b4bd;background:#fff;color:inherit;cursor:pointer}button:disabled{opacity:.55}button.main{background:#0b6db0;border-color:#0b6db0;color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}:focus-visible{outline:3px solid #0b6db0;outline-offset:2px}
+#msg{font-weight:600}.mute{color:#5a6874;font-size:15px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div id="top"></div></header>
+<main id="main"></main>
+<script>// Content guideline for one influencer: used by the dashboard and by the page the influencer opens.
+// GUIDE.blocks(g) gives the text, GUIDE.pages(g, sign) draws A4 pages, GUIDE.pdf(pages) makes the PDF,
+// GUIDE.enc(g) / GUIDE.dec(s) put the guideline into a link and read it again.
+const GUIDE=(()=>{
+// order of the fields in a link: only add new ones at the end
+const KEYS=['l','n','h','k','d','ct','cv','cl','ar','b','c','dl','ac','tg','x','dt','to','vd','pay'];
+const T={
+id:{lang:'id-ID',title:'Guideline konten Reels',for:'Untuk {0}',no:'Nomor {0}',date:'Tanggal {0}',code:'Kode diskon kamu',disc:'Diskon {0} untuk pengikutmu',discx:'Kode khusus untuk pengikutmu',
+det:'Detail kerja sama',clinic:'Klinik',visit:'Jadwal kunjungan',benefit:'Benefit untukmu',benefitx:'Jenis treatment ditentukan setelah konsultasi dengan dokter.',content:'Konten',due:'Batas unggah',duev:'{0} hari setelah kunjungan',until:'Kode berlaku sampai',tagacc:'Akun yang di-tag',tags:'Hashtag',
+com:'Komisi',comp:'Kamu mendapat {0} dari jumlah yang dibayar setiap pelanggan yang memakai kodemu.',comw:'Kamu mendapat {0} untuk setiap pelanggan yang memakai kodemu dan membayar.',comr:['Pelanggan harus menyebut kodemu saat reservasi.','Komisi dihitung setelah pelanggan datang dan membayar. Reservasi yang batal atau dikembalikan uangnya tidak dihitung.'],pay:'Pembayaran komisi: {0}.',
+flow:'Alur Reels, vertikal 9:16, 30 sampai 45 detik',steps:['0-3 detik: pembuka. Tunjukkan wajahmu dan sebutkan topiknya, misalnya "Begini alur ke klinik kulit di Seoul".','3-12 detik: perjalanan ke klinik, pintu masuk, dan resepsionis.','12-25 detik: alur kunjungan. Pendaftaran, konsultasi, bantuan bahasa, dan suasana klinik.','25-35 detik: hal praktis yang berguna, misalnya cara reservasi dan yang perlu disiapkan.','Penutup: ucapkan kodemu dan tampilkan sebagai teks di layar.'],
+say:'Contoh kalimat penutup',sayt:'"Sebutkan kode {0} waktu reservasi di {1}{2}."',sayd:' untuk diskon {0}',
+must:'Wajib',musts:['Pakai label kerja sama berbayar di aplikasi dan tulis #ad atau #iklan di awal caption.','Tulis kode {0} di caption dan tampilkan di video.','Kirim draft video ke kami dan tunggu persetujuan sebelum mengunggah.','Minta izin sebelum merekam staf, dokter, atau ruang treatment.','Ceritakan hanya hal yang benar-benar kamu alami.'],
+dont:'Jangan',donts:['Menjanjikan atau memamerkan hasil treatment, termasuk foto sebelum dan sesudah.','Memakai kata seperti "terbaik", "paling aman", "tanpa efek samping", atau "pasti berhasil".','Memberi saran medis atau membandingkan dengan klinik lain.','Menampilkan pasien lain atau data pribadi siapa pun.','Menyebut harga yang belum dikonfirmasi oleh kami.'],
+extra:'Catatan tambahan',agree:'Persetujuan',agreet:'Saya sudah membaca dan menyetujui guideline ini. Saya berusia 18 tahun atau lebih.',name:'Nama',sdate:'Tanggal',sign:'Tanda tangan',page:'Halaman {0} dari {1}',
+ui:{read:'Baca guideline ini, lalu tanda tangani di bagian bawah.',ok:'Saya setuju dan berusia 18 tahun atau lebih',draw:'Tanda tangan di kotak ini dengan jari atau mouse',clear:'Hapus tanda tangan',save:'Unduh PDF bertanda tangan',blank:'Unduh PDF kosong',share:'Kirim PDF bertanda tangan',need:'Isi nama, tanda tangan, dan centang persetujuan dulu.',done:'PDF sudah dibuat. Kirim file ini kembali ke tim ClinicinKorea lewat chat atau email. File tidak terkirim otomatis.',app:'Kalau unduhan tidak berjalan, buka link ini di Chrome atau Safari.',bad:'Link ini tidak lengkap. Minta link baru ke tim ClinicinKorea.'}},
+en:{lang:'en-GB',title:'Reels content guideline',for:'For {0}',no:'Number {0}',date:'Date {0}',code:'Your discount code',disc:'{0} off for your followers',discx:'A personal code for your followers',
+det:'Collaboration details',clinic:'Clinic',visit:'Visit',benefit:'What you get',benefitx:'The treatment is decided after a consultation with the doctor.',content:'Content',due:'Post by',duev:'{0} days after the visit',until:'Code valid until',tagacc:'Accounts to tag',tags:'Hashtags',
+com:'Commission',comp:'You receive {0} of the amount paid by each customer who uses your code.',comw:'You receive {0} for each customer who uses your code and pays.',comr:['The customer must give your code when booking.','Commission counts once the customer has visited and paid. Cancelled or refunded bookings do not count.'],pay:'Commission payment: {0}.',
+flow:'Reel structure, vertical 9:16, 30 to 45 seconds',steps:['0-3 sec: hook. Show your face and name the topic, for example "How a skin clinic visit in Seoul works".','3-12 sec: the way to the clinic, the entrance and the reception.','12-25 sec: how the visit works. Check-in, consultation, language support and the atmosphere.','25-35 sec: useful practical tips, such as how to book and what to prepare.','Ending: say your code out loud and show it as text on screen.'],
+say:'Example closing line',sayt:'"Mention code {0} when you book at {1}{2}."',sayd:' to get {0} off',
+must:'Always',musts:['Switch on the paid partnership label in the app and start the caption with #ad.','Write code {0} in the caption and show it in the video.','Send us the draft video and wait for approval before posting.','Ask permission before filming staff, doctors or treatment rooms.','Only describe what you really experienced.'],
+dont:'Never',donts:['Promise or show off treatment results, including before and after photos.','Use words like "best", "safest", "no side effects" or "guaranteed".','Give medical advice or compare with other clinics.','Show other patients or anyone\'s personal data.','Mention prices we have not confirmed.'],
+extra:'Extra notes',agree:'Agreement',agreet:'I have read and agree to this guideline. I am 18 years of age or older.',name:'Name',sdate:'Date',sign:'Signature',page:'Page {0} of {1}',
+ui:{read:'Read this guideline, then sign at the bottom.',ok:'I agree and I am 18 or older',draw:'Sign in this box with your finger or mouse',clear:'Clear signature',save:'Download signed PDF',blank:'Download blank PDF',share:'Send signed PDF',need:'Fill in your name, sign, and tick the agreement first.',done:'The PDF is ready. Send the file back to the ClinicinKorea team by chat or email. It is not sent automatically.',app:'If the download does not start, open this link in Chrome or Safari.',bad:'This link is incomplete. Ask the ClinicinKorea team for a new one.'}},
+ko:{lang:'ko-KR',title:'릴스 콘텐츠 가이드라인',for:'{0} 님',no:'번호 {0}',date:'작성일 {0}',code:'나의 할인코드',disc:'팔로워 {0} 할인',discx:'팔로워 전용 코드',
+det:'협업 내용',clinic:'클리닉',visit:'방문 일정',benefit:'제공 혜택',benefitx:'시술 종류는 의사 상담 후 결정됩니다.',content:'콘텐츠',due:'업로드 기한',duev:'방문 후 {0}일 이내',until:'코드 유효기간',tagacc:'태그할 계정',tags:'해시태그',
+com:'커미션',comp:'내 코드를 사용한 고객이 결제한 금액의 {0}를 받습니다.',comw:'내 코드를 사용하고 결제한 고객 1명당 {0}을 받습니다.',comr:['고객이 예약할 때 코드를 말해야 합니다.','커미션은 고객이 방문하고 결제한 뒤 계산됩니다. 취소되거나 환불된 예약은 제외됩니다.'],pay:'커미션 지급: {0}.',
+flow:'릴스 구성, 세로 9:16, 30~45초',steps:['0~3초: 도입. 얼굴을 보여주고 주제를 말해 주세요. 예: "서울 피부과 방문은 이렇게 진행돼요".','3~12초: 클리닉 가는 길, 입구, 접수대.','12~25초: 방문 과정. 접수, 상담, 언어 지원, 클리닉 분위기.','25~35초: 예약 방법과 준비물 같은 실용적인 정보.','마무리: 코드를 직접 말하고 화면에 자막으로 표시.'],
+say:'마무리 멘트 예시',sayt:'"{1} 예약할 때 코드 {0}를 말해 주세요{2}."',sayd:', {0} 할인됩니다',
+must:'필수 사항',musts:['앱의 유료 파트너십 표시를 켜고 캡션 맨 앞에 #광고를 적어 주세요.','코드 {0}를 캡션에 적고 영상에도 보여 주세요.','업로드 전에 영상 초안을 보내고 승인을 받아 주세요.','직원, 의사, 시술실을 촬영하기 전에 허락을 받아 주세요.','실제로 경험한 내용만 이야기해 주세요.'],
+dont:'금지 사항',donts:['시술 효과를 보장하거나 과시하는 내용, 전후 사진 포함.','"최고", "가장 안전", "부작용 없음", "확실한 효과" 같은 표현.','의학적 조언이나 다른 클리닉과의 비교.','다른 환자나 타인의 개인정보 노출.','확인되지 않은 가격 언급.'],
+extra:'추가 안내',agree:'동의',agreet:'본 가이드라인을 읽었으며 이에 동의합니다. 본인은 만 18세 이상입니다.',name:'이름',sdate:'날짜',sign:'서명',page:'{0} / {1} 페이지',
+ui:{read:'가이드라인을 읽고 아래에 서명해 주세요.',ok:'동의하며 만 18세 이상입니다',draw:'이 칸에 손가락이나 마우스로 서명하세요',clear:'서명 지우기',save:'서명된 PDF 다운로드',blank:'빈 PDF 다운로드',share:'서명된 PDF 보내기',need:'이름, 서명, 동의 체크를 먼저 완료해 주세요.',done:'PDF가 만들어졌습니다. 채팅이나 이메일로 ClinicinKorea 팀에 파일을 보내 주세요. 자동으로 전송되지 않습니다.',app:'다운로드가 안 되면 Chrome이나 Safari에서 이 링크를 열어 주세요.',bad:'링크가 완전하지 않습니다. ClinicinKorea 팀에 새 링크를 요청해 주세요.'}},
+ja:{lang:'ja-JP',title:'リール投稿ガイドライン',for:'{0} 様',no:'番号 {0}',date:'作成日 {0}',code:'あなたの割引コード',disc:'フォロワー様 {0} 割引',discx:'フォロワー様専用コード',
+det:'ご依頼内容',clinic:'クリニック',visit:'ご来院日',benefit:'特典',benefitx:'施術内容は医師とのカウンセリング後に決まります。',content:'投稿内容',due:'投稿期限',duev:'ご来院後 {0} 日以内',until:'コードの有効期限',tagacc:'タグ付けするアカウント',tags:'ハッシュタグ',
+com:'コミッション',comp:'コードを利用したお客様のお支払い金額の {0} をお支払いします。',comw:'コードを利用してお支払いされたお客様1名につき {0} をお支払いします。',comr:['お客様が予約時にコードを伝える必要があります。','コミッションは、お客様の来院とお支払いの後に計算します。キャンセルや返金の場合は対象外です。'],pay:'コミッションのお支払い：{0}。',
+flow:'リールの構成（縦型 9:16、30〜45秒）',steps:['0〜3秒：導入。お顔を映し、テーマを伝えてください。例：「ソウルの皮膚科はこんな流れです」。','3〜12秒：クリニックまでの道、入口、受付。','12〜25秒：来院の流れ。受付、カウンセリング、言語サポート、院内の雰囲気。','25〜35秒：予約方法や準備するものなど、役立つ情報。','締め：コードを声に出して伝え、画面にも文字で表示してください。'],
+say:'締めのセリフ例',sayt:'「{1}の予約時に、コード {0} を伝えてください{2}。」',sayd:'。{0} 割引になります',
+must:'必ず守ること',musts:['アプリのタイアップ表示をオンにし、キャプションの冒頭に #PR と書いてください。','コード {0} をキャプションに書き、動画にも表示してください。','投稿前に動画の下書きを送り、承認をお待ちください。','スタッフ、医師、施術室を撮影する前に許可を取ってください。','実際に体験したことだけを伝えてください。'],
+dont:'禁止事項',donts:['施術の効果を約束したり強調したりすること（ビフォーアフター写真を含む）。','「最高」「一番安全」「副作用なし」「必ず効く」などの表現。','医学的なアドバイスや他院との比較。','他の患者様や第三者の個人情報を映すこと。','確認が取れていない価格を伝えること。'],
+extra:'補足',agree:'同意',agreet:'私は本ガイドラインを読み、同意します。私は18歳以上です。',name:'お名前',sdate:'日付',sign:'署名',page:'{0} / {1} ページ',
+ui:{read:'ガイドラインを読み、一番下に署名してください。',ok:'同意します。18歳以上です',draw:'この枠に指またはマウスで署名してください',clear:'署名を消す',save:'署名済みPDFをダウンロード',blank:'未記入のPDFをダウンロード',share:'署名済みPDFを送る',need:'お名前、署名、同意のチェックを先に入力してください。',done:'PDFができました。チャットまたはメールで ClinicinKorea チームにお送りください。自動では送信されません。',app:'ダウンロードできない場合は、Chrome または Safari でこのリンクを開いてください。',bad:'リンクが不完全です。ClinicinKorea チームに新しいリンクをご依頼ください。'}},
+zh:{lang:'zh-TW',title:'Reels 內容規範',for:'致 {0}',no:'編號 {0}',date:'日期 {0}',code:'您的折扣碼',disc:'粉絲可享 {0} 折扣優惠',discx:'粉絲專屬折扣碼',
+det:'合作內容',clinic:'診所',visit:'到訪日期',benefit:'您可獲得',benefitx:'療程內容會在醫師諮詢後決定。',content:'內容',due:'發布期限',duev:'到訪後 {0} 天內',until:'折扣碼有效期限',tagacc:'需標記的帳號',tags:'主題標籤',
+com:'佣金',comp:'每位使用您折扣碼的顧客，您可獲得其付款金額的 {0}。',comw:'每位使用您折扣碼並付款的顧客，您可獲得 {0}。',comr:['顧客預約時必須提供您的折扣碼。','佣金在顧客到訪並付款後計算。取消或退款的預約不計入。'],pay:'佣金支付：{0}。',
+flow:'Reels 結構（直式 9:16，30 至 45 秒）',steps:['0-3 秒：開場。露臉並說出主題，例如「首爾皮膚科的就診流程」。','3-12 秒：前往診所的路上、入口與櫃檯。','12-25 秒：到訪流程。報到、諮詢、語言協助與診所氣氛。','25-35 秒：實用資訊，例如如何預約與需要準備什麼。','結尾：說出您的折扣碼，並以文字顯示在畫面上。'],
+say:'結尾範例',sayt:'「預約{1}時，請提供折扣碼 {0}{2}。」',sayd:'，可享 {0} 折扣優惠',
+must:'必須遵守',musts:['開啟應用程式的付費合作標示，並在文案開頭寫上 #廣告。','在文案中寫上折扣碼 {0}，並顯示在影片中。','發布前先將影片草稿傳給我們，並等待確認。','拍攝員工、醫師或療程室前，請先取得同意。','只分享您真實的經歷。'],
+dont:'禁止事項',donts:['承諾或炫耀療程效果，包括前後對比照。','使用「最好」、「最安全」、「無副作用」、「保證有效」等字眼。','提供醫療建議或與其他診所比較。','拍到其他患者或任何人的個人資料。','提及未經我們確認的價格。'],
+extra:'補充說明',agree:'同意書',agreet:'本人已閱讀並同意本內容規範。本人已年滿 18 歲。',name:'姓名',sdate:'日期',sign:'簽名',page:'第 {0} 頁，共 {1} 頁',
+ui:{read:'請閱讀內容規範，然後在下方簽名。',ok:'我同意，且已年滿 18 歲',draw:'請用手指或滑鼠在此框內簽名',clear:'清除簽名',save:'下載已簽名的 PDF',blank:'下載空白 PDF',share:'傳送已簽名的 PDF',need:'請先填寫姓名、簽名並勾選同意。',done:'PDF 已完成。請透過聊天或電子郵件將檔案傳回給 ClinicinKorea 團隊。檔案不會自動傳送。',app:'如果無法下載，請用 Chrome 或 Safari 開啟此連結。',bad:'此連結不完整。請向 ClinicinKorea 團隊索取新連結。'}}};
+const f=(s,...a)=>s.replace(/\{(\d)\}/g,(m,k)=>a[k]??''),tx=g=>T[g.l]||T.en;
+const day=(s,g)=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(tx(g).lang,{day:'numeric',month:'long',year:'numeric'}):''};
+const won=n=>'₩'+Number(n||0).toLocaleString('en-US'),pc=n=>String(n).replace(/%$/,'')+'%';
+const pack=g=>{const a=KEYS.map(k=>g[k]==null?'':String(g[k]));while(a.length&&!a[a.length-1])a.pop();return a};
+// short check number of all the terms: a PDF with other terms has another number
+const no=g=>{let h=2166136261;for(const c of new TextEncoder().encode(JSON.stringify(pack(g))))h=Math.imul(h^c,16777619)>>>0;return h.toString(36).toUpperCase().padStart(7,'0')};
+function blocks(g){const t=tx(g),kv=(k,v)=>v?[{t:'kv',k,v}]:[],h=x=>({t:'h',x}),li=l=>l.map(x=>({t:'li',x:f(x,g.k)})),com=+g.cv>0;
+return[{t:'title',x:t.title},{t:'meta',x:f(t.for,g.n+(g.h&&g.n!=='@'+g.h?' (@'+g.h+')':''))},{t:'meta',x:f(t.no,no(g))+'   '+f(t.date,day(g.dt,g))},
+{t:'code',k:t.code,x:g.k,s:+g.d>0?f(t.disc,pc(g.d)):t.discx},
+h(t.det),...kv(t.clinic,[g.cl,g.ar].filter(Boolean).join(', ')),...kv(t.visit,day(g.vd,g)),...kv(t.benefit,g.b?g.b+'. '+t.benefitx:''),...kv(t.content,g.c),...kv(t.due,+g.dl>0?f(t.duev,g.dl):''),...kv(t.until,day(g.to,g)),...kv(t.tagacc,g.ac),...kv(t.tags,g.tg),
+...(com?[h(t.com),{t:'p',b:1,x:f(g.ct==='w'?t.comw:t.comp,g.ct==='w'?won(g.cv):pc(g.cv))},...li(t.comr),...(g.pay?[{t:'li',x:f(t.pay,g.pay)}]:[])]:[]),
+h(t.flow),...t.steps.map((x,n)=>({t:'li',n:n+1,x})),{t:'p',b:1,x:t.say},{t:'p',x:f(t.sayt,g.k,g.cl||'ClinicinKorea',+g.d>0?f(t.sayd,pc(g.d)):'')},
+h(t.must),...li(t.musts),h(t.dont),...li(t.donts),...(g.x?[h(t.extra),...String(g.x).split(/\n+/).filter(Boolean).map(x=>({t:'p',x}))]:[]),
+{t:'sign',h:t.agree,x:t.agreet,name:t.name,date:t.sdate,sign:t.sign}]}
+
+// drawing on A4 pages: the fonts of the device cover all five languages
+const W=1240,H=1754,M=96,FONT='Inter,"Segoe UI","Noto Sans","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","PingFang TC","Microsoft JhengHei","Noto Sans CJK KR",sans-serif',INK='#14202b',MUTE='#5a6874',BLUE='#0b78c2',SOFT='#e3f2fc',LINE='#c9d1d8';
+const CJK='\\u3000-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef',TOK=new RegExp(`[${CJK}]|\\s+|[^\\s${CJK}]+`,'g'),CLOSE=/^[、。，．：；！？）」』】ー％,.!?)]/;
+function lines(c,s,w){const out=[];let l='';for(let k of String(s).match(TOK)||[]){if(!l&&/^\s+$/.test(k))continue;if(c.measureText(l+k).width<=w||CLOSE.test(k)&&k.length<2){l+=k;continue}if(/^\s+$/.test(k)){out.push(l);l='';continue}if(l){out.push(l.trimEnd());l=''}while(c.measureText(k).width>w){let n=k.length-1;while(n>1&&c.measureText(k.slice(0,n)).width>w)n--;out.push(k.slice(0,n));k=k.slice(n)}l=k}if(l.trim())out.push(l);return out}
+function pages(g,sign={}){const all=[];let c,y;const t=tx(g),font=(s,b)=>c.font=`${b?700:400} ${s}px ${FONT}`,text=(s,x,yy,col=INK)=>{c.fillStyle=col;c.fillText(s,x,yy)},
+next=()=>{const e=document.createElement('canvas');e.width=W;e.height=H;c=e.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';all.push(e);y=M+26},room=h=>{if(y+h>H-M-30)next()},
+para=(s,x,w,size,b,col,lh=1.45)=>{font(size,b);for(const l of lines(c,s,w)){room(size*lh);font(size,b);text(l,x,y+size*.9,col);y+=size*lh}};
+next();font(24,1);text('ClinicinKorea',M,y,BLUE);y+=24;
+const B=blocks(g);B.forEach((b,i)=>{
+if(b.t==='title'){para(b.x,M,W-2*M,46,1,INK,1.25);y+=6}
+else if(b.t==='meta')para(b.x,M,W-2*M,23,0,MUTE);
+else if(b.t==='code'){y+=20;room(190);c.fillStyle=SOFT;c.beginPath();c.roundRect(M,y,W-2*M,166,18);c.fill();font(23);text(b.k,M+34,y+44,MUTE);let s=66;font(s,1);while(c.measureText(b.x).width>W-2*M-68&&s>24)font(--s,1);text(b.x,M+34,y+108,BLUE);font(23,1);text(b.s,M+34,y+144,INK);y+=176}
+else if(b.t==='h'){y+=24;room(130);para(b.x,M,W-2*M,29,1);y+=4}
+else if(b.t==='kv'){font(23);const v=lines(c,b.v,W-2*M-290),k=lines(c,b.k,270),n=Math.max(v.length,k.length);room(n*33+10);font(23);k.forEach((l,j)=>text(l,M,y+23+j*33,MUTE));v.forEach((l,j)=>text(l,M+290,y+23+j*33));y+=n*33+8}
+else if(b.t==='li'){font(23);room(lines(c,b.x,W-2*M-40).length*33);font(23,b.n);text(b.n?b.n+'.':'•',M+4,y+21,BLUE);para(b.x,M+40,W-2*M-40,23);y+=5}
+else if(b.t==='p'){para(b.x,M,W-2*M,23,b.b);y+=5}
+else if(b.t==='sign'){y+=24;room(430);para(b.h,M,W-2*M,29,1);y+=4;para((sign.img?'☑ ':'')+b.x,M,W-2*M,23);y+=26;const half=(W-2*M-50)/2,yy=y;
+font(21);text(b.name,M,yy+18,MUTE);text(b.date,M+half+50,yy+18,MUTE);let s=27;font(s);while(c.measureText(sign.name||'').width>half&&s>13)font(--s);text(sign.name||'',M,yy+66);font(27);text(sign.date?day(sign.date,g):'',M+half+50,yy+66);c.strokeStyle=INK;c.lineWidth=1.5;for(const x of[M,M+half+50]){c.beginPath();c.moveTo(x,yy+78);c.lineTo(x+half,yy+78);c.stroke()}
+font(21);text(b.sign,M,yy+122,MUTE);c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.roundRect(M,yy+136,W-2*M,170,12);c.stroke();if(sign.img){const r=Math.min((W-2*M-40)/sign.img.width,150/sign.img.height),iw=sign.img.width*r,ih=sign.img.height*r;c.drawImage(sign.img,M+(W-2*M-iw)/2,yy+136+(170-ih)/2,iw,ih)}y=yy+320}});
+all.forEach((e,n)=>{c=e.getContext('2d');font(19);text(f(t.no,no(g))+'   '+g.k,M,H-56,MUTE);const s=f(t.page,n+1,all.length);text(s,W-M-c.measureText(s).width,H-56,MUTE)});return all}
+// a PDF with one picture a page
+async function pdf(cs){const te=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x==='string'?te.encode(x):x;parts.push(b);len+=b.length},obj=(n,s)=>{off[n]=len;add(n+' 0 obj\n'+s)};
+add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,`<</Type/Pages/Count ${cs.length}/Kids[${cs.map((x,n)=>3+n*3+' 0 R').join(' ')}]>>\nendobj\n`);
+for(let n=0;n<cs.length;n++){const k=3+n*3,e=cs[n],j=new Uint8Array(await(await new Promise(r=>e.toBlob(r,'image/jpeg',.9))).arrayBuffer()),d='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+2} 0 R>>>>/Contents ${k+1} 0 R>>\nendobj\n`);obj(k+1,`<</Length ${d.length}>>\nstream\n${d}\nendstream\nendobj\n`);obj(k+2,`<</Type/XObject/Subtype/Image/Width ${e.width}/Height ${e.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`);add(j);add('\nendstream\nendobj\n')}
+const x=len,N=off.length;add(`xref\n0 ${N}\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+const enc=async g=>btoa(String.fromCharCode(...await pipe(new TextEncoder().encode(JSON.stringify(pack(g))),new CompressionStream('deflate-raw')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=async s=>{const a=JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),new DecompressionStream('deflate-raw'))));if(!Array.isArray(a)||!a[3])throw 0;const g=Object.fromEntries(KEYS.map((k,n)=>[k,String(a[n]??'').slice(0,1500)]));if(!T[g.l])g.l='en';return g};
+const file=(g,s)=>`Guideline_${g.k.replace(/[^\w-]/g,'')}_${no(g)}${s?'_signed':''}.pdf`;
+return{T,blocks,pages,pdf,enc,dec,no,file,won,pc}})();
+</script>
+<script>
+{
+// the guideline is in the part of the link after #, which the browser does not send to any server
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},$=i=>document.getElementById(i);
+const local=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+async function start(){const top=$('top'),main=$('main');top.textContent='';main.textContent='';let g;
+try{g=await GUIDE.dec(location.hash.slice(1))}catch{const l=(navigator.language||'en').slice(0,2);top.append(el('strong','ClinicinKorea'),el('p',(GUIDE.T[l]||GUIDE.T.en).ui.bad));return}
+const t=GUIDE.T[g.l],u=t.ui;document.documentElement.lang=t.lang;document.title=t.title+', '+g.k;top.append(el('strong','ClinicinKorea'));let list=null;
+for(const b of GUIDE.blocks(g)){const kind=b.t==='li'?(b.n?'ol':'ul'):b.t==='kv'?'dl':'';if(!kind)list=null;else if(!list||list.localName!==kind)main.append(list=el(kind));
+if(b.t==='title')top.append(el('h1',b.x));else if(b.t==='meta')top.append(el('p',b.x));else if(b.t==='code'){const d=el('div',null,'code');d.append(el('span',b.k),el('b',b.x),el('span',b.s));top.append(d,el('p',u.read))}
+else if(b.t==='h')main.append(el('h2',b.x));else if(b.t==='li')list.append(el('li',b.x));else if(b.t==='kv'){const d=el('div');d.append(el('dt',b.k),el('dd',b.v));list.append(d)}else if(b.t==='p'){const p=el('p');p.append(b.b?el('b',b.x):b.x);main.append(p)}
+else sign(b,g,u,main)}}
+function sign(b,g,u,main){main.append(el('h2',b.h),el('p',b.x));const n=el('label',b.name),i=el('input');i.type='text';i.id='name';i.maxLength=80;i.autocomplete='name';n.htmlFor='name';const dl=el('label',u.draw),c=el('canvas');c.id='pad';c.setAttribute('role','img');c.setAttribute('aria-label',u.draw);main.append(n,i,dl,c);
+const x=c.getContext('2d');c.width=c.clientWidth*2;c.height=c.clientHeight*2;x.lineWidth=5;x.lineCap=x.lineJoin='round';x.strokeStyle='#14202b';let on=false,ink=0,last;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{on=true;last=pt(e);try{c.setPointerCapture(e.pointerId)}catch{}e.preventDefault()};c.onpointermove=e=>{if(!on)return;const p=pt(e);x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();ink+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};c.onpointerup=c.onpointercancel=()=>on=false;
+const clr=el('button',u.clear);clr.type='button';clr.onclick=()=>{x.clearRect(0,0,c.width,c.height);ink=0};const r0=el('div',null,'row');r0.append(clr);main.append(r0);
+const ok=el('label',null,'ok'),k=el('input');k.type='checkbox';k.id='ok';ok.append(k,u.ok);main.append(ok);
+const r=el('div',null,'row'),save=el('button',u.save,'main'),share=el('button',u.share),blank=el('button',u.blank),msg=el('p');save.id='save';msg.id='msg';msg.setAttribute('role','status');[save,share,blank].forEach(e=>e.type='button');r.append(save,share,blank);main.append(r,msg,el('p',u.app,'mute'));
+const ready=()=>{if(i.value.trim()&&ink>60&&k.checked)return true;msg.textContent=u.need;return false},make=async s=>new File([await GUIDE.pdf(GUIDE.pages(g,s?{name:i.value.trim(),date:local(),img:c}:{}))],GUIDE.file(g,s),{type:'application/pdf'});
+const down=f=>{const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const busy=async f=>{const all=[save,share,blank];msg.textContent='...';all.forEach(e=>e.disabled=true);try{msg.textContent=await f()||''}catch{msg.textContent=u.app}finally{all.forEach(e=>e.disabled=false)}};
+save.onclick=()=>ready()&&busy(async()=>{down(await make(1));return u.done});blank.onclick=()=>busy(async()=>{down(await make(0))});
+try{share.hidden=!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))}catch{share.hidden=true}
+share.onclick=()=>ready()&&busy(async()=>{const f=await make(1);try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError'){down(f);return u.done}}})}
+start();addEventListener('hashchange',start);
+}
+</script>
+</body>
+</html>

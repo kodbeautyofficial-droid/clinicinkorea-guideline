@@ -82,7 +82,7 @@ const no=g=>{let h=2166136261;for(const c of new TextEncoder().encode(JSON.strin
 function blocks(g){const t=tx(g),kv=(k,v)=>v?[{t:'kv',k,v}]:[],h=x=>({t:'h',x}),li=l=>l.map(x=>({t:'li',x:f(x,g.k)})),com=+g.cv>0;
 return[{t:'title',x:t.title},{t:'meta',x:f(t.for,g.n+(g.h&&g.n!=='@'+g.h?' (@'+g.h+')':''))},{t:'meta',x:f(t.no,no(g))+'   '+f(t.date,day(g.dt,g))},
 {t:'code',k:t.code,x:g.k,s:+g.d>0?f(t.disc,pc(g.d)):t.discx},
-h(t.det),...kv(t.clinic,[g.cl,g.ar].filter(Boolean).join(', ')),...kv(t.visit,day(g.vd,g)),...kv(t.benefit,g.b?g.b+'. '+t.benefitx:''),...kv(t.content,g.c),...kv(t.due,+g.dl>0?f(t.duev,g.dl):''),...kv(t.until,day(g.to,g)),...kv(t.tagacc,g.ac),...kv(t.tags,g.tg),
+...([g.cl,g.ar,g.vd,g.b,g.c,g.dl,g.to,g.ac,g.tg].some(Boolean)?[h(t.det)]:[]),...kv(t.clinic,[g.cl,g.ar].filter(Boolean).join(', ')),...kv(t.visit,day(g.vd,g)),...kv(t.benefit,g.b?g.b+'. '+t.benefitx:''),...kv(t.content,g.c),...kv(t.due,+g.dl>0?f(t.duev,g.dl):''),...kv(t.until,day(g.to,g)),...kv(t.tagacc,g.ac),...kv(t.tags,g.tg),
 ...(com?[h(t.com),{t:'p',b:1,x:f(g.ct==='w'?t.comw:t.comp,g.ct==='w'?won(g.cv):pc(g.cv))},...li(t.comr),...(g.pay?[{t:'li',x:f(t.pay,g.pay)}]:[])]:[]),
 h(t.flow),...t.steps.map((x,n)=>({t:'li',n:n+1,x})),{t:'p',b:1,x:t.say},{t:'p',x:f(t.sayt,g.k,g.cl||'ClinicinKorea',+g.d>0?f(t.sayd,pc(g.d)):'')},
 h(t.must),...li(t.musts),h(t.dont),...li(t.donts),...(g.x?[h(t.extra),...String(g.x).split(/\n+/).filter(Boolean).map(x=>({t:'p',x}))]:[]),
